@@ -2,36 +2,36 @@ sections: [hero, cards, cta]
 
 hero:
   align: center
-  eyebrow: 开源项目起步模板
+  eyebrow: 开源 PostgreSQL 扩展 · MIT
   title_lines:
-    - words: [{ text: 你的项目， }]
-    - words: [{ text: 清楚讲明白。 }]
-  lead: 一个可以直接修改的项目首页，容纳文档、动态与长篇指南。
+    - words: [{ text: 中文优先 BM25 }]
+    - words: [{ text: 全文检索 }]
+  lead: tantivy + jieba，经 pgrx 构建——真正的索引访问方法、服务端混合检索、跨节点共享索引传输。支持 PG 17 / 18 / 19。
   actions:
     - { label: 阅读文档, url: docs/, icon: fa-solid fa-book, style: primary }
-    - { label: 跟随教程, url: book/, icon: fa-solid fa-arrow-right, style: ghost }
+    - { label: 快速上手, url: docs/tutorial/quickstart/, icon: fa-solid fa-rocket, style: ghost }
 
 cards:
-  eyebrow: 从清晰结构开始
-  title: 每类内容都有自己的位置
+  eyebrow: 为什么是 pgtantivy
+  title: 原生 FTS 把整句中文读成一个词元——真实语料 0/50 命中。这个问题在这里被解决。
   columns: 3
   items:
-    - title: 博客
-      desc: 发布文章、设计记录与版本公告。
-      icon: fa-solid fa-pen-nib
-      url: blog/
-    - title: 文档
-      desc: 按简介、快速上手、教程与参考组织资料。
-      icon: fa-solid fa-book-open
-      url: docs/
-    - title: 书籍
-      desc: 用连续的阅读体验讲清一套完整工作流。
-      icon: fa-solid fa-graduation-cap
-      url: book/
+    - title: 索引访问方法
+      desc: CREATE INDEX ... USING pgtantivy，随后 WHERE body @@@ '查询' 走 Bitmap Index Scan——BM25 匹配，无堆回表。
+      icon: fa-solid fa-database
+      url: docs/tutorial/quickstart/
+    - title: 混合检索
+      desc: BM25 + pgvector ANN 经 RRF 服务端融合——recall 1.000 / MRR 1.000 基准验证。
+      icon: fa-solid fa-layer-group
+      url: docs/tutorial/hybrid-search/
+    - title: 共享索引
+      desc: 快照 bundle 带 FNV 完整性校验、opstamp 版本化；发布到 S3——整包下载或 range-read 直读。
+      icon: fa-solid fa-share-nodes
+      url: docs/tutorial/shared-index/
 
 cta:
-  title: 把这个模板变成你的站点。
-  text: 修改项目名称与网址，替换示例文案，然后发布。
-  label: 开始使用
-  url: docs/get-started/
+  title: 从 0/50 命中到 recall 1.00。
+  text: 一个 MIT 扩展，覆盖 PostgreSQL 17 / 18 / 19。构建它，索引你的中文语料，用 @@@ 查询。
+  label: 快速上手
+  url: docs/tutorial/quickstart/
   style: primary

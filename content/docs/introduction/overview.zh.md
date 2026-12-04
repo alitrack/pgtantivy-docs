@@ -20,7 +20,7 @@ PostgreSQL 原生 FTS（`to_tsvector('simple', ...)`）没有中文分词器：�
 - **持久化 + 增量**：MmapDirectory 落在 `$PGDATA/pgtantivy/<name>/`，upsert 语义的 `add` / `remove`，触发器自动同步（每事务一次 tantivy commit）
 - **诚实的过期信号**：每次构建/写入记录 WAL LSN 漂移检测
 - **可移植快照 bundle**：FNV 完整性校验、opstamp 版本化、双写者围栏、保留/GC——本地磁盘或 **S3/对象存储**（整包下载，或 range-read 直读）
-- **PostgreSQL 17 / 18 / 19**（v0.5.0 起），每个大版本一个 `.so`
+- **PostgreSQL 17 / 18 / 19**（pg18 自 v0.5.0 起新增），每个大版本一个 `.so`
 
 ## 出处
 

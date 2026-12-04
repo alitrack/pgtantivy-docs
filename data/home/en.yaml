@@ -2,36 +2,36 @@ sections: [hero, cards, cta]
 
 hero:
   align: center
-  eyebrow: Open-source project starter
+  eyebrow: Open-source PostgreSQL extension · MIT
   title_lines:
-    - words: [{ text: Your project. }]
-    - words: [{ text: Clearly documented. }]
-  lead: A ready-to-edit home for documentation, project updates, and long-form guides.
+    - words: [{ text: Chinese-first BM25 }]
+    - words: [{ text: for PostgreSQL. }]
+  lead: tantivy + jieba via pgrx — a real index access method, server-side hybrid search, and shared-index transfer across nodes. PG 17 / 18 / 19.
   actions:
     - { label: Read the docs, url: docs/, icon: fa-solid fa-book, style: primary }
-    - { label: Follow the tutorial, url: book/, icon: fa-solid fa-arrow-right, style: ghost }
+    - { label: Quickstart, url: docs/tutorial/quickstart/, icon: fa-solid fa-rocket, style: ghost }
 
 cards:
-  eyebrow: Start with structure
-  title: Everything has a place
+  eyebrow: Why pgtantivy
+  title: Native FTS reads Chinese as one token per sentence — 0/50 hits on a real corpus. This fixes it.
   columns: 3
   items:
-    - title: Blog
-      desc: Publish posts, design notes, and release announcements.
-      icon: fa-solid fa-pen-nib
-      url: blog/
-    - title: Docs
-      desc: Organize reference material as Introduction, Get Started, Tutorial, and Reference.
-      icon: fa-solid fa-book-open
-      url: docs/
-    - title: Book
-      desc: Teach a complete workflow in a focused, sequential reading experience.
-      icon: fa-solid fa-graduation-cap
-      url: book/
+    - title: Index access method
+      desc: CREATE INDEX ... USING pgtantivy, then WHERE body @@@ '查询' plans as a Bitmap Index Scan — BM25, no heap recheck.
+      icon: fa-solid fa-database
+      url: docs/tutorial/quickstart/
+    - title: Hybrid search
+      desc: BM25 + pgvector ANN fused with Reciprocal Rank Fusion, server-side — validated at recall 1.000 / MRR 1.000.
+      icon: fa-solid fa-layer-group
+      url: docs/tutorial/hybrid-search/
+    - title: Shared index
+      desc: Snapshot bundles with FNV integrity, versioned by opstamp; publish to S3 — download or range-read directly.
+      icon: fa-solid fa-share-nodes
+      url: docs/tutorial/shared-index/
 
 cta:
-  title: Make this starter yours.
-  text: Change the project name and URL, replace the sample copy, and publish.
+  title: From 0/50 hits to recall 1.00.
+  text: One MIT extension for PostgreSQL 17 / 18 / 19. Build it, index your Chinese corpus, search it with @@@.
   label: Get started
-  url: docs/get-started/
+  url: docs/tutorial/quickstart/
   style: primary

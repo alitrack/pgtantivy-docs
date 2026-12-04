@@ -20,7 +20,7 @@ PostgreSQL native FTS (`to_tsvector('simple', ...)`) has no Chinese segmenter: a
 - **Persistent & incremental**: MmapDirectory under `$PGDATA/pgtantivy/<name>/`, upsert-style `add` / `remove`, trigger auto-sync (one tantivy commit per transaction)
 - **Honest staleness signal**: WAL-LSN drift detection per build/write
 - **Portable snapshot bundles** with FNV integrity checks, opstamp versioning, dual-writer fence, retention/GC — on disk or **S3/object storage** (whole-bundle download, or range-read directly over S3)
-- **PostgreSQL 17 / 18 / 19** (since v0.5.0), one `.so` per major version
+- **PostgreSQL 17 / 18 / 19** (pg18 added in v0.5.0), one `.so` per major version
 
 ## Provenance
 

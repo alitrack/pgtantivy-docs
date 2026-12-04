@@ -46,7 +46,7 @@ SET pgtantivy.merge_threshold  -- segment merge trigger (default 8, 0 = off)
 | `pgtantivy_export_index(name, dest, writer_id, keep)` | local snapshot bundle (FNV manifest, dual-writer fence, retention) | ≤ v0.4.0 |
 | `pgtantivy_bundle_info(path)` | manifest JSON of a bundle | ≤ v0.4.0 |
 | `pgtantivy_import_index(path, new_name)` | verify + register a bundle as a new index | ≤ v0.4.0 |
-| `pgtantivy_export_to_s3(name, endpoint, bucket, region, ak, sk, style, writer_id, keep)` | publish a bundle to S3 (manifest last = published marker) | ≤ v0.4.0 |
+| `pgtantivy_export_to_s3(name, endpoint, bucket, region, ak, sk, prefix, writer_id, keep)` | publish a bundle to S3 (manifest last = published marker) | by v0.4.0 |
 | `pgtantivy_list_s3(...)` | published versions (opstamp, bundle, n_docs), newest first | ≤ v0.4.0 |
 | `pgtantivy_import_from_s3(...)` | download + FNV verify + register | ≤ v0.4.0 |
 | `pgtantivy_load_s3(..., warm_terms)` | open the bundle directly over S3 (range-read, approach 2) | ≤ v0.4.0 |

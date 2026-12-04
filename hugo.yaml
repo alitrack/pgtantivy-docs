@@ -44,7 +44,7 @@ params:
   offline_search: true
   copyright:
     authors: pgtantivy contributors
-    from_year: 2025
+    from_year: 2026
   footer_center_info: MIT licensed
   ui:
     compare: true
